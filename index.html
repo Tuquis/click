@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap"></noscript>
 
-<script>try{if(localStorage.getItem('click_intro_v1'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('click_intro'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -624,7 +624,7 @@ html.no-intro #intro{display:none}
   var el = document.getElementById('intro');
   var root = document.documentElement;
   if (root.classList.contains('no-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
-  try { localStorage.setItem('click_intro_v1', '1'); } catch (e) {}
+  try { sessionStorage.setItem('click_intro', '1'); } catch (e) {}
   root.classList.add('intro-lock');
   var done = false;
   function end() {
