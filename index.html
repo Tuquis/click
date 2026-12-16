@@ -28,8 +28,8 @@
   --r:18px;--r-lg:28px;
   --shadow:0 24px 64px -24px rgba(16,24,64,.28);
 }
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--navy);overflow-x:hidden;overflow-x:clip}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.15;color:var(--ink);letter-spacing:-.02em}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -72,7 +72,8 @@ section{position:relative}
 .rv-scale.in{opacity:1;transform:none}
 
 /* ── HEADER ── */
-header{position:absolute;top:0;left:0;right:0;z-index:200;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+header{position:fixed;top:0;left:0;right:0;z-index:200;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,backdrop-filter .3s}
+header.hide{transform:translateY(-100%)}
 header.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 rgba(15,27,51,.06)}
 .h-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;letter-spacing:-.01em;color:rgba(255,255,255,.82);transition:color .3s}
@@ -243,7 +244,7 @@ header.scrolled .burger{color:var(--ink);border-color:var(--line)}
 .tilt-in.in{transform:none}
 
 /* ── ATIVIDADES ── */
-.ativ{background:var(--bg-2)}
+.ativ{background:var(--bg-2);overflow:hidden}
 .ativ-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .flow{list-style:none;margin-top:36px;display:flex;flex-direction:column;gap:6px;position:relative}
 .flow li{display:flex;gap:16px;padding:16px 18px;border-radius:16px;transition:background .4s,box-shadow .4s;cursor:pointer;position:relative}
@@ -259,7 +260,7 @@ header.scrolled .burger{color:var(--ink);border-color:var(--line)}
 .flow li .bar::after{content:'';position:absolute;inset:0;background:var(--primary);transform:scaleX(0);transform-origin:left}
 .flow li.on .bar::after{animation:carbar var(--dur,3.4s) linear forwards}
 .ativ-visual{position:relative;display:flex;justify-content:center}
-.ativ-visual .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(111,79,227,.25),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.ativ-visual .glow{position:absolute;width:min(420px,100vw);height:min(420px,100vw);border-radius:50%;background:radial-gradient(circle,rgba(111,79,227,.25),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%)}
 .screen.app{background:#f8f8fb}
 .app-scroll{animation:appscroll 16s ease-in-out infinite alternate}
 @keyframes appscroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-100% + 544px))}}
@@ -522,7 +523,13 @@ footer ul a:hover{color:var(--teal)}
   .browser-bar .url{font-size:10.5px;margin-left:6px}
   .psico{flex-direction:column;text-align:center}
 }
-@media (max-width:380px){.phone{transform:scale(.92);transform-origin:top center}}
+@media (max-width:380px){
+  .phone{width:min(300px,calc(100vw - 36px))}
+  .rel-grid,.charts,.nt-grid,.ativ-grid{grid-template-columns:minmax(0,1fr)}
+  .m-switch .rel-tabs button{padding:8px 9px;font-size:12px}
+  .hb{grid-template-columns:92px minmax(0,1fr) 24px}
+  .chart{padding:18px 14px 14px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .rv,.rv-scale,.tilt-in{opacity:1;transform:none}
@@ -690,7 +697,7 @@ footer ul a:hover{color:var(--teal)}
       <div class="phone">
         <div class="screen app">
           <div class="sb light"><span>9:41</span><span>5G ▮▮▮</span></div>
-          <div style="flex:1;overflow:hidden;position:relative"><img class="app-scroll" src="img/atividades.png" alt="Tela real de atividades da plataforma Click (nomes alterados)" loading="lazy" style="width:100%"></div>
+          <div style="flex:1;overflow:hidden;position:relative"><img src="img/atividades.png" alt="Tela real de atividades da plataforma Click (nomes alterados)" loading="lazy" style="width:100%"></div>
           <div class="notif" id="ativNotif"><div class="na"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></div><div class="nt"><b>Click do Saber</b><small>agora</small><br>✅ Sua atividade <b>Revisão de matemática</b> foi corrigida! Nota: 9,0</div></div>
         </div>
       </div>
@@ -711,7 +718,7 @@ footer ul a:hover{color:var(--teal)}
     <div class="sec-head">
       <span class="eyebrow dark rv"><span class="dot"></span>Notificações automáticas</span>
       <h2 class="title rv" style="--d:.06s">Tudo chega no WhatsApp. <span class="grad" style="background:linear-gradient(100deg,#b9a8ff,#7cf3dc);-webkit-background-clip:text;background-clip:text">100% acompanhado.</span></h2>
-      <p class="lead rv" style="--d:.12s">O aluno não precisa lembrar de nada: a Click avisa sobre atividade nova, aula começando, correção e prazo, no app que ele já usa o dia inteiro.</p>
+      <p class="lead rv" style="--d:.12s">O aluno não precisa lembrar de nada: a Click avisa sobre atividade nova, aula começando, correção e prazo, direto no WhatsApp.</p>
     </div>
     <div class="nt-grid">
       <ul class="caps rv" id="capsL">
@@ -737,7 +744,6 @@ footer ul a:hover{color:var(--teal)}
         <li data-c="3"><div class="ch"><span class="ic" style="background:rgba(251,191,36,.18);color:#fcd34d"><svg class="icon"><use href="#i-alert"/></svg></span>Prazo terminando</div><p>Aviso automático antes do prazo acabar, para nada ficar para trás.</p></li>
       </ul>
     </div>
-    <div class="nt-foot rv"><span class="big-badge"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Sem app novo para instalar. Tudo no WhatsApp.</span></div>
   </div>
 </section>
 
@@ -969,7 +975,16 @@ const ico = id => `<svg class="icon"><use href="#${id}"/></svg>`;
 
 /* header, progress, menu */
 const hdr = $('#hdr'), prog = $('#progress');
+let lastY = scrollY;
 const onScroll = () => {
+  const y = scrollY;
+  hdr.classList.toggle('scrolled', y > 40);
+  if (Math.abs(y - lastY) > 6) {
+    const down = y > lastY && y > 140;
+    hdr.classList.toggle('hide', down);
+    if (down) $('#nav').classList.remove('open');
+    lastY = y;
+  }
   const h = document.documentElement.scrollHeight - innerHeight;
   prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
 };
