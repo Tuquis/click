@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="ISOTIPO-2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -467,6 +467,52 @@ footer ul a:hover{color:var(--teal)}
 .vhint{text-align:center;font-size:13px;color:rgba(255,255,255,.5);margin-top:14px;display:flex;justify-content:center;align-items:center;gap:8px}
 .vhint .icon{width:16px;height:16px;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(6px)}}
+/* ── INTRO ── */
+html.intro-lock,html.intro-lock body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  background:radial-gradient(circle at 50% 42%,#2a1f7a 0%,#0b1530 62%)}
+#intro::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 45%,#000 10%,transparent 65%)}
+#intro.out{animation:introOut .75s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes introOut{to{opacity:0;transform:scale(1.35);visibility:hidden}}
+.it-stage{position:relative;width:340px;height:240px}
+.nb{position:absolute;inset:0;perspective:1400px;animation:nbIn .6s .1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes nbIn{from{opacity:0;transform:translateY(40px) scale(.8)}}
+.nb-book{position:absolute;inset:0;transform:translateX(-25%);transform-style:preserve-3d;animation:nbCenter .9s 1.7s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes nbCenter{to{transform:translateX(0)}}
+.nb-page,.nb-back{background-color:#fff;background-image:repeating-linear-gradient(180deg,transparent 0 25px,#e3e6f2 25px 26px);background-position:0 30px}
+.nb-page{position:absolute;top:0;left:50%;width:50%;height:100%;border-radius:4px 14px 14px 4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden}
+.nb-page::before,.nb-back::before{content:'';position:absolute;top:0;bottom:0;width:2px;background:#ffb4c4}
+.nb-page::before{left:26px}.nb-back::before{right:26px}
+.nb-cover{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;animation:coverOpen 1s 1.7s cubic-bezier(.6,0,.2,1) forwards;z-index:2}
+@keyframes coverOpen{to{transform:rotateY(-180deg)}}
+.nb-front,.nb-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.nb-front{border-radius:4px 14px 14px 4px;background:linear-gradient(140deg,#7c5cf0,#5a3dc4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;box-shadow:inset 6px 0 12px -6px rgba(0,0,0,.4),0 30px 60px -20px rgba(0,0,0,.6)}
+.nb-front img{width:96px;height:96px;margin:-18px 0 -14px;filter:brightness(0) invert(1)}
+.nb-front b{font-family:'Sora';font-size:14px;letter-spacing:-.01em}
+.nb-front small{font-size:10px;letter-spacing:.18em;opacity:.7;font-family:'Sora';font-weight:600}
+.nb-back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px}
+.nb-spiral{position:absolute;left:calc(50% - 7px);top:14px;bottom:14px;width:14px;z-index:5;
+  background:radial-gradient(circle at 50% 50%,#c9ccd8 0 3.5px,transparent 4px) 0 0/14px 18px repeat-y}
+.nb-write{position:absolute;left:36px;right:14px;top:58px;font-family:'Caveat',cursive;font-weight:700;color:#5a3dc4;line-height:26px}
+.nb-write span{display:block;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:write .7s steps(14) forwards}
+.nb-write span:nth-child(1){font-size:30px;animation-delay:2.45s}
+.nb-write span:nth-child(2){font-size:24px;margin-top:6px;animation-delay:2.75s;color:#0d9488}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.it-mouse{position:absolute;left:58%;top:48%;width:120px;height:120px;z-index:6;animation:mouseFly 1.35s .15s cubic-bezier(.3,.1,.2,1) both,mouseAway .7s 1.9s cubic-bezier(.6,0,.2,1) forwards}
+.it-mouse img{width:100%;height:100%;filter:brightness(0) invert(1) drop-shadow(0 0 18px rgba(185,168,255,.9));animation:mouseClick .32s 1.5s ease-in-out}
+@keyframes mouseFly{
+  0%{opacity:0;transform:translate(-55vw,45vh) rotate(-600deg) scale(.35)}
+  20%{opacity:1}
+  55%{transform:translate(18vw,-30vh) rotate(-200deg) scale(1.15)}
+  100%{opacity:1;transform:none}}
+@keyframes mouseClick{50%{transform:scale(.82) translateY(4px)}}
+@keyframes mouseAway{to{transform:translate(150px,70px) rotate(18deg) scale(.7);opacity:0}}
+.it-ripple{position:absolute;left:calc(58% + 60px);top:calc(48% + 30px);width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid #b9a8ff;opacity:0;z-index:5;animation:ripple .8s 1.6s ease-out forwards}
+.it-ripple.r2{animation-delay:1.75s;border-color:#7cf3dc}
+@keyframes ripple{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
+.it-skip{position:absolute;right:20px;bottom:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font:600 13px 'Sora',sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer}
+@media (min-width:700px){.it-stage{transform:scale(1.3)}}
+@media (max-width:380px){.it-stage{transform:scale(.88)}}
 .wa-float{color:#fff;position:fixed;right:24px;bottom:24px;z-index:150;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);transition:transform .25s}
 .wa-float::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite;z-index:-1}
 @keyframes ping{75%,100%{transform:scale(1.7);opacity:0}}
@@ -537,6 +583,33 @@ footer ul a:hover{color:var(--teal)}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="it-stage">
+    <div class="nb"><div class="nb-book">
+      <div class="nb-page"><div class="nb-write"><span>Olá!</span><span>Vamos aprender?</span></div></div>
+      <div class="nb-cover"><div class="nb-front"><img src="ISOTIPO-2.png" alt=""><b>Click do Saber</b><small>CADERNO</small></div><div class="nb-back"></div></div>
+      <div class="nb-spiral"></div>
+    </div></div>
+    <span class="it-ripple"></span><span class="it-ripple r2"></span>
+    <div class="it-mouse"><img src="ISOTIPO-2.png" alt=""></div>
+  </div>
+  <button class="it-skip" type="button">Pular</button>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('intro');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
+  var root = document.documentElement; root.classList.add('intro-lock');
+  var done = false;
+  function end() {
+    if (done) return; done = true;
+    el.classList.add('out');
+    setTimeout(function () { el.remove(); root.classList.remove('intro-lock'); }, 750);
+  }
+  var t = setTimeout(end, 3700);
+  el.addEventListener('click', function () { clearTimeout(t); end(); });
+})();
+</script>
 <div class="progress" id="progress"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
