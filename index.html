@@ -72,11 +72,11 @@ section{position:relative}
 .rv-scale.in{opacity:1;transform:none}
 
 /* ── HEADER ── */
-header{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+header{position:absolute;top:0;left:0;right:0;z-index:200;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
 header.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 rgba(15,27,51,.06)}
 .h-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Sora',sans-serif;font-weight:800;font-size:18px;color:#fff;transition:color .3s}
-.brand img{width:40px;height:40px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .3s}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;letter-spacing:-.01em;color:rgba(255,255,255,.82);transition:color .3s}
+.brand img{width:32px;height:32px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .3s}
 header.scrolled .brand{color:var(--ink)}
 header.scrolled .brand img{filter:none}
 nav.main{display:flex;gap:30px}
@@ -476,7 +476,7 @@ footer ul a:hover{color:var(--teal)}
 @media (max-width:1080px){
   nav.main{display:none}
   .burger{display:inline-flex}
-  nav.main.open{display:flex;position:fixed;top:76px;left:12px;right:12px;flex-direction:column;gap:4px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35)}
+  nav.main.open{display:flex;position:absolute;top:76px;left:12px;right:12px;flex-direction:column;gap:4px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35)}
   nav.main.open a{color:var(--ink)!important;padding:12px 14px;border-radius:12px}
   nav.main.open a:hover{background:var(--bg-2)}
   nav.main.open a::after{display:none}
@@ -970,7 +970,6 @@ const ico = id => `<svg class="icon"><use href="#${id}"/></svg>`;
 /* header, progress, menu */
 const hdr = $('#hdr'), prog = $('#progress');
 const onScroll = () => {
-  hdr.classList.toggle('scrolled', scrollY > 40);
   const h = document.documentElement.scrollHeight - innerHeight;
   prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
 };
