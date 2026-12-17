@@ -539,6 +539,72 @@ html.no-intro #intro{display:none}
 .it-skip{position:absolute;right:20px;bottom:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font:600 13px 'Sora',sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer}
 @media (min-width:700px){.it-stage{transform:scale(1.3)}}
 @media (max-width:380px){.it-stage{transform:scale(.88)}}
+/* ── HERO PHONE: plataforma → vídeo → WhatsApp ── */
+.hero-screen{position:relative}
+.hs-layer{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transition:opacity .45s;pointer-events:none}
+.hs-layer.on{opacity:1}
+.hs-app{background:#f8f8fb}
+.app-bar{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#fff;border-bottom:1px solid #eeedf5;font:700 13px 'Sora',sans-serif;color:#1f1d2b}
+.app-bar span{display:flex;align-items:center;gap:4px}
+.app-bar img{width:30px;height:30px;margin:-6px 0 -6px -6px}
+.app-bar i{font-style:normal;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;font-size:12px;display:grid;place-items:center}
+.app-view{flex:1;position:relative;overflow:hidden}
+.app-scr{position:absolute;inset:0;opacity:0;transform:translateX(26px);transition:opacity .35s,transform .35s}
+.app-scr.on{opacity:1;transform:none}
+.app-scr img{width:100%;display:block;transition-property:transform;transition-timing-function:cubic-bezier(.45,0,.25,1)}
+.app-scr img.crop{margin-top:-38px}
+.hs-video{background:#000}
+.hs-video video{position:absolute;top:50%;left:50%;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
+.tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(111,79,227,.3);border:2px solid rgba(111,79,227,.85);opacity:0;z-index:9;pointer-events:none}
+.tap.go{animation:tapA .5s ease-out}
+@keyframes tapA{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+#heroPhone .phone{transition:transform .7s cubic-bezier(.6,0,.2,1)}
+#heroPhone .phone.land{transform:rotate(-90deg) scale(var(--ls,.8))}
+.float-card{transition:opacity .35s}
+.hero-visual.is-land .float-card{opacity:0}
+@media (max-width:720px){#heroPhone .phone.land{--ls:.5}}
+.hs-app{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;color:#1f1d2b}
+.ap-wrap{padding:12px 12px 80px;transition-property:transform;transition-timing-function:cubic-bezier(.45,0,.25,1)}
+.d-hero{background:linear-gradient(120deg,#5b21b6,#7c3aed 60%,#a78bfa);border-radius:16px;padding:16px;color:#fff;margin-bottom:10px;box-shadow:0 8px 20px -10px rgba(91,33,182,.6)}
+.d-hero b{display:block;font-size:18px;margin-bottom:4px}
+.d-hero span{font-size:11.5px;opacity:.9}
+.d-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.d-stat{background:#fff;border:1px solid #ece9f7;border-left:3px solid var(--c);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}
+.d-stat em{font-style:normal;font-size:20px}
+.d-stat b{display:block;font-size:19px;line-height:1}
+.d-stat small{font-size:10px;color:#7b7495;line-height:1.25;display:block;margin-top:2px}
+.d-card{background:#fff;border:1px solid #ece9f7;border-radius:14px;overflow:hidden}
+.d-card-h{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid #f1eff8}
+.d-card-h b{font-size:13px}
+.d-card-h span{font-size:11px;color:#6f4fe3;font-weight:600}
+.d-cls{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #f4f2fa;align-items:flex-start}
+.d-cls:last-child{border-bottom:0}
+.d-date{width:44px;flex-shrink:0;text-align:center;background:#f5f3ff;border-radius:10px;padding:5px 0}
+.d-date b{display:block;font-size:9.5px;color:#7c3aed;letter-spacing:.04em}
+.d-date span{font-size:12.5px;font-weight:700}
+.d-date.now{background:#7c3aed}.d-date.now b,.d-date.now span{color:#fff}
+.d-info b{display:block;font-size:13px}
+.d-info small{font-size:11px;color:#7b7495}
+.d-meet{display:inline-block;margin-top:6px;background:#7c3aed;color:#fff;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:7px}
+.ap-h{font-family:inherit;font-size:17px;font-weight:700;margin:2px 0 6px;color:#1f1d2b;letter-spacing:0}
+.ap-sub{font-size:11px;color:#7b7495;margin-bottom:10px}
+.ap-wrap img.mural{width:calc(100% + 24px);margin:0 -12px;display:block}
+.c-search{border:1px solid #e6e3f1;border-radius:9px;padding:7px 10px;font-size:11.5px;color:#9a97ad;margin-bottom:6px;background:#fff}
+.c-row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #f1eff8;border-radius:8px}
+.c-row.sel{background:#f5f3ff}
+.c-row i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+.c-row div{flex:1;min-width:0}
+.c-row b{display:block;font-size:12.5px}
+.c-row small{display:block;font-size:11px;color:#7b7495;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-row span{font-size:9.5px;color:#9a97ad;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.c-row em{font-style:normal;background:#7c3aed;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+.pill-nav{position:absolute;left:10px;right:10px;bottom:12px;height:50px;background:#fff;border-radius:26px;box-shadow:0 8px 24px -8px rgba(31,29,43,.3),0 0 0 1px #eeedf5;display:flex;justify-content:space-around;align-items:center;padding:0 4px;z-index:3}
+.pill-nav span{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;line-height:1;width:38px;height:40px;border-radius:14px;transition:background .25s}
+.pill-nav span u{text-decoration:none;color:#9a97ad;font-size:18px}
+.pill-nav span b{display:none;font-size:7.5px;color:#6f4fe3;margin-top:2px;font-weight:700}
+.pill-nav span.on{background:#efeaff;width:46px}
+.pill-nav span.on b{display:block}
+.pill-nav span.on u{color:#6f4fe3}
 .wa-float{color:#fff;position:fixed;right:24px;bottom:24px;z-index:150;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);transition:transform .25s}
 .wa-float::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite;z-index:-1}
 @keyframes ping{75%,100%{transform:scale(1.7);opacity:0}}
@@ -728,15 +794,62 @@ html.no-intro #intro{display:none}
       <div class="hero-visual rv-scale" style="--d:.2s" id="heroVisual">
         <div class="hero-phone-wrap" id="heroPhone">
           <div class="phone">
-            <div class="screen">
-              <div class="sb"><span>16:42</span><span>5G ▮▮▮</span></div>
-              <div class="wa-head">
-                <svg class="icon back"><use href="#i-left"/></svg>
-                <div class="wa-av"><img src="ISOTIPO-2.png" alt=""></div>
-                <div><div class="wa-name">Click do Saber <svg class="icon"><use href="#i-circle-check"/></svg></div><div class="wa-status" data-status>online</div></div>
+            <div class="screen hero-screen" id="heroScreen">
+              <!-- 1) plataforma -->
+              <div class="hs-layer hs-app on">
+                <div class="sb light"><span>16:42</span><span>5G ▮▮▮</span></div>
+                <div class="app-bar"><span><img src="ISOTIPO-2.png" alt="">Click do Saber</span><i>M</i></div>
+                <div class="app-view">
+                  <div class="app-scr on" data-s="dash"><div class="ap-wrap">
+                    <div class="d-hero"><b>Olá, Miguel 👋</b><span>Você tem 4 aulas agendadas esta semana.</span></div>
+                    <div class="d-stats">
+                      <div class="d-stat" style="--c:#3b82f6"><em>🎓</em><div><b>6</b><small>Aulas<br>Disponíveis</small></div></div>
+                      <div class="d-stat" style="--c:#8b5cf6"><em>📋</em><div><b>1</b><small>Tarefas<br>Pendentes</small></div></div>
+                    </div>
+                    <div class="d-card">
+                      <div class="d-card-h"><b>Próximas Aulas</b><span>Ver todas</span></div>
+                      <div class="d-cls"><div class="d-date now"><b>HOJE</b><span>16:10</span></div><div class="d-info"><b>Matemática</b><small>Prof. Rafael Souza</small><span class="d-meet" id="dMeet">🎥 Entrar no Meet</span></div></div>
+                      <div class="d-cls"><div class="d-date"><b>QUI</b><span>15:05</span></div><div class="d-info"><b>Química</b><small>Prof. Diego Matos</small></div></div>
+                      <div class="d-cls"><div class="d-date"><b>QUI</b><span>18:15</span></div><div class="d-info"><b>Inglês</b><small>Prof.ª Júlia Prado</small></div></div>
+                      <div class="d-cls"><div class="d-date"><b>SEX</b><span>15:55</span></div><div class="d-info"><b>Geografia</b><small>Prof. Bruno Reis</small></div></div>
+                    </div>
+                  </div></div>
+                  <div class="app-scr" data-s="ativ"><img class="crop" src="img/atividades.png" alt=""></div>
+                  <div class="app-scr" data-s="mural"><div class="ap-wrap"><h3 class="ap-h">Mural</h3><p class="ap-sub">Professores e a psicopedagoga acompanham o ciclo de assuntos por aqui.</p><img class="mural" src="img/app/mural.jpg" alt=""></div></div>
+                  <div class="app-scr" data-s="chat"><div class="ap-wrap">
+                    <h3 class="ap-h">Mensagens</h3>
+                    <div class="c-search">🔍 Buscar contato...</div>
+                    <div class="c-row"><i>R</i><div><b>Rafael Souza</b><small>Corrigi sua lista, ficou ótima! 👏</small></div><span>16:02<em>2</em></span></div>
+                    <div class="c-row sel"><i>A</i><div><b>Ana Paula Lima</b><small>Não esquece a leitura para sexta 📚</small></div><span>14:30<em>1</em></span></div>
+                    <div class="c-row"><i>B</i><div><b>Bruno Reis</b><small>Hoje revisamos clima e vegetação.</small></div><span>Ontem</span></div>
+                    <div class="c-row"><i>C</i><div><b>Carla Mendes</b><small>Boa! Você evoluiu muito em física.</small></div><span>Ontem</span></div>
+                    <div class="c-row"><i>D</i><div><b>Diego Matos</b><small>Amanhã às 15:05, combinado?</small></div><span>Seg</span></div>
+                    <div class="c-row"><i>J</i><div><b>Júlia Prado</b><small>Great job today! 🌟</small></div><span>Seg</span></div>
+                  </div></div>
+                </div>
+                <div class="pill-nav">
+                  <span data-t="dash" class="on"><u>⊞</u><b>Dashboard</b></span>
+                  <span data-t="cal">📅<b>Agenda</b></span>
+                  <span data-t="tasks">📋<b>Tarefas</b></span>
+                  <span data-t="ativ">📝<b>Atividades</b></span>
+                  <span data-t="mural">📌<b>Mural</b></span>
+                  <span data-t="chat">💬<b>Chat</b></span>
+                </div>
               </div>
-              <div class="wa-body" id="heroChat"><div class="wa-day">HOJE</div></div>
-              <div class="wa-input"><div>Mensagem</div><span><svg class="icon"><use href="#i-msg"/></svg></span></div>
+              <!-- 2) vídeo (celular gira) -->
+              <div class="hs-layer hs-video"><video src="videos/pixverse-aula.mp4" poster="videos/pixverse-capa.jpg" muted playsinline preload="auto"></video></div>
+              <!-- 3) WhatsApp -->
+              <div class="hs-layer hs-wa">
+                <div class="sb"><span>16:42</span><span>5G ▮▮▮</span></div>
+                <div class="wa-head">
+                  <svg class="icon back"><use href="#i-left"/></svg>
+                  <div class="wa-av"><img src="ISOTIPO-2.png" alt=""></div>
+                  <div><div class="wa-name">Click do Saber <svg class="icon"><use href="#i-circle-check"/></svg></div><div class="wa-status" data-status>online</div></div>
+                </div>
+                <div class="wa-body" id="heroChat"><div class="wa-day">HOJE</div></div>
+                <div class="wa-input"><div>Mensagem</div><span><svg class="icon"><use href="#i-msg"/></svg></span></div>
+              </div>
+              <span class="tap"></span>
             </div>
           </div>
         </div>
@@ -1132,7 +1245,8 @@ const mq = $('#mq'); const mqHtml = subs.map(([n, i]) => `<span>${ico(i)}${n}</s
 mq.innerHTML = mqHtml + mqHtml;
 
 /* ── generic WhatsApp chat player ── */
-function chat(body, seq, { loop = true, onStep, keep = 6, reset } = {}) {
+function chat(body, seq, { loop = true, onStep, keep = 6, reset, manual = false } = {}) {
+  if (manual) loop = false;
   const status = body.closest('.screen').querySelector('[data-status]');
   let running = false, visible = false, token = 0;
   const scrollDown = () => { while (body.children.length > keep + 1) body.children[1].remove(); };
@@ -1163,17 +1277,73 @@ function chat(body, seq, { loop = true, onStep, keep = 6, reset } = {}) {
     } while (loop && myTok === token);
     running = false;
   }
-  watchView(body, v => { visible = v; if (v && !running) play(token); });
-  return { restart() { token++; running = false; play(token); } };
+  watchView(body, v => { visible = v; if (v && !running && !manual) play(token); });
+  return { restart() { token++; running = false; play(token); }, once() { token++; return play(token); } };
 }
 
 /* hero — parent's phone */
-chat($('#heroChat'), [
+const heroChat = chat($('#heroChat'), [
   { text: '👋 Olá, Miguel! Você tem uma *nova atividade* da Click do Saber. Clique no link para respondê-la:<br><span class="link">saberclick.com.br/atividades</span>', time: '13:05', hold: 2600 },
   { text: '⏰ Sua aula começa em *30 minutos*! Se prepare: *papel e caneta em mãos* ✏️', time: '14:40' },
   { text: '💬 Você tem uma *nova mensagem do professor* na Click. Entre no link para visualizá-la:<br><span class="link">saberclick.com.br/mensagens</span>', time: '15:20', hold: 2600 },
   { text: '🧠 Sua consulta com a *psicopedagoga* começa em *10 minutos*.', time: '16:20', hold: 2600 },
-], { keep: 4 });
+], { keep: 4, manual: true, reset: b => { b.innerHTML = '<div class="wa-day">HOJE</div>'; } });
+
+/* hero phone: navega na plataforma → gira e passa o vídeo → WhatsApp */
+(() => {
+  const scr = $('#heroScreen'), phone = $('#heroPhone .phone'), hvis = $('#heroVisual');
+  const layer = n => $('.hs-' + n, scr);
+  const show = n => ['app', 'video', 'wa'].forEach(k => layer(k).classList.toggle('on', k === n));
+  let vis = false; watchView(scr, v => vis = v);
+  const ready = async () => { while (!vis || document.getElementById('intro')) await wait(250); };
+  const view = $('.app-view', scr), tapEl = $('.tap', scr), v = $('video', scr);
+  const scrs = {}; $$('.app-scr', scr).forEach(e => scrs[e.dataset.s] = e);
+  const tabs = {}; $$('.pill-nav span', scr).forEach(e => tabs[e.dataset.t] = e);
+  const screenTo = k => { Object.entries(scrs).forEach(([n, e]) => e.classList.toggle('on', n === k)); Object.entries(tabs).forEach(([n, e]) => e.classList.toggle('on', n === k)); };
+  const body = k => scrs[k].firstElementChild;
+  const pos = el => { let x = 0, y = 0; while (el && el !== scr) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
+  const curY = {};
+  const maxY = k => Math.max(0, body(k).offsetHeight - (k === 'ativ' ? 38 : 0) + (k === 'ativ' ? 64 : 0) - view.clientHeight);
+  const scrollTo = (k, y, ms) => { curY[k] = y; const b = body(k); b.style.transitionDuration = ms + 'ms'; b.style.transform = `translateY(${-y}px)`; };
+  const tap = async (x, y) => { tapEl.style.left = x + 'px'; tapEl.style.top = y + 'px'; tapEl.classList.remove('go'); void tapEl.offsetWidth; tapEl.classList.add('go'); await wait(450); };
+  const tapEl2 = el => { const p = pos(el); return tap(p.x + el.offsetWidth / 2, p.y + el.offsetHeight / 2); };
+  const goTab = async k => { await ready(); await tapEl2(tabs[k]); screenTo(k); await wait(450); };
+
+  async function platform() {
+    Object.keys(scrs).forEach(k => scrollTo(k, 0, 0));
+    screenTo('dash'); show('app');
+    await ready(); await wait(1400);
+    scrollTo('dash', maxY('dash'), 1200); await wait(1600);
+    await goTab('ativ');
+    scrollTo('ativ', maxY('ativ'), 1900); await wait(2200);
+    await goTab('mural');
+    scrollTo('mural', maxY('mural') * .6, 1900); await wait(2200);
+    await goTab('chat'); await wait(1900);
+    await goTab('dash'); scrollTo('dash', 0, 500); await wait(700);
+    const m = $('#dMeet', scr), p = pos(m);
+    await tap(p.x + m.offsetWidth / 2, p.y + m.offsetHeight / 2 - (curY.dash || 0)); await wait(200);
+  }
+  async function video() {
+    v.style.width = scr.clientHeight + 'px'; v.style.height = scr.clientWidth + 'px';
+    hvis.classList.add('is-land'); phone.classList.add('land');
+    await wait(750);
+    show('video'); try { v.currentTime = 0; } catch (e) {}
+    const ended = new Promise(r => v.addEventListener('ended', r, { once: true }));
+    v.play().catch(() => {});
+    await Promise.race([ended, wait(5600)]);
+    show('wa'); phone.classList.remove('land'); hvis.classList.remove('is-land');
+    await wait(750);
+  }
+  async function run() {
+    if (RM) { show('wa'); while (true) { await heroChat.once(); await wait(1500); } }
+    while (true) {
+      await platform();
+      await ready(); await video();
+      await heroChat.once(); await wait(1200);
+    }
+  }
+  run();
+})();
 
 /* hero phone tilt */
 const hv = $('#heroVisual'), hp = $('#heroPhone');
